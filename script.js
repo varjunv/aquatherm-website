@@ -28,7 +28,7 @@ if (slides.length) {
 function sendEnquiry(subject, fields) {
   const body = fields.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n");
   window.location.href =
-    "mailto:info@alshabiauae.com?subject=" + encodeURIComponent(subject) +
+    "mailto:hari.h@aquathermdubai.com?subject=" + encodeURIComponent(subject) +
     "&body=" + encodeURIComponent(body);
 }
 
@@ -46,4 +46,34 @@ if (form) {
     ]);
     document.getElementById("formMsg").textContent = "Opening your email app...";
   });
+}
+
+const hvideo = document.querySelector(".hvideo");
+if (hvideo && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  hvideo.removeAttribute("autoplay");
+  hvideo.pause();
+}
+
+const nhs = document.querySelectorAll(".nhslide");
+const nhd = document.querySelectorAll(".nhdots button");
+const nhsec = document.getElementById("new");
+let nhi = 0;
+let nht;
+function nhshow(i) {
+  nhi = (i + nhs.length) % nhs.length;
+  nhs.forEach((s, n) => s.classList.toggle("on", n === nhi));
+  nhd.forEach((d, n) => d.classList.toggle("on", n === nhi));
+}
+function nhauto() {
+  clearInterval(nht);
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  nht = setInterval(() => nhshow(nhi + 1), 3000);
+}
+if (nhsec && nhs.length > 1) {
+  nhd.forEach((d, n) => d.addEventListener("click", () => { nhshow(n); nhauto(); }));
+  nhsec.addEventListener("mouseenter", () => clearInterval(nht));
+  nhsec.addEventListener("mouseleave", nhauto);
+  nhsec.addEventListener("focusin", () => clearInterval(nht));
+  nhsec.addEventListener("focusout", nhauto);
+  nhauto();
 }
